@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essence of Ihsan — Spiritual Excellence, Prophetic Wisdom, Beautiful Living</title>
+    <meta name="description" content="Essence of Ihsan — exploring Islamic spirituality, prophetic wisdom, and the path toward Al-Insān al-Kāmil. Education, podcast, and the Ihsan Elixirs product line.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Tangerine:wght@400;700&family=Lato:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+        /* ========== CSS RESET & ROOT ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* ===== ZELLIGE PALETTE — adopted 2026-08-23 =====
+               Same palette as Ihsan Elixirs, so parent and product line read as
+               one brand family. Hexes were sampled from the Moroccan zellige
+               tilework Tatiana chose. The previous gold-on-deep-green scheme was
+               carried over from an unrelated project and was never Ihsan's own.
+
+               Variable NAMES are unchanged so all existing references keep
+               working (--saffron-gold has 30, --deep-forest 21).
+
+               Contrast (WCAG, measured): ink on ivory 9.47 AAA · cedar on ivory
+               6.11 AA · gold on ivory was 2.44 and FAILED — never set gold body
+               text on ivory; gold belongs on ink, or at large sizes. */
+            --saffron-gold: #C8922A;      /* unchanged — brand anchor */
+            /* metal is a highlight travelling over a surface, not a hue */
+            --gold-metal: linear-gradient(100deg, #8A6A2A 0%, #C8922A 20%, #F2D98A 40%, #FFF6D6 50%, #E8C766 62%, #B8862B 82%, #8A6A2A 100%);
+            --terracotta-rose: #2271C0;   /* now COBALT — primary blue */
+            --deep-forest: #1F4349;       /* now ZELLIGE INK — dark anchor */
+            --parchment-ivory: #F7F0E3;   /* unchanged — the paper */
+            --moroccan-dusk: #6FDAD9;     /* now AQUA — highlight */
+            --cedar-warm: #3E5F66;        /* now MUTED TEAL — secondary text */
+            --bismillah-cream: #E8F0EE;   /* now COOL GROUND */
+
+            /* Preferred names going forward */
+            --ink: #1F4349;
+            --ink-deep: #14282D;
+            --cobalt: #2271C0;
+            --aqua: #6FDAD9;
+            --mint: #C4E3D2;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Lato', 'Segoe UI', sans-serif;
+            --font-arabic: 'Scheherazade New', serif;
+            /* Tatiana chose this for the hero line. Tangerine sets very small
+               for its point size and is fine-stroked, so it needs both a large
+               size and weight 700 to hold up in gold on the dark ink. */
+            --font-calligraphy: 'Tangerine', 'Cormorant Garamond', cursive;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--cedar-warm);
+            background: var(--parchment-ivory);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.625rem);
+            font-weight: 600;
+            color: var(--deep-forest);
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+            font-weight: 600;
+            color: var(--cedar-warm);
+            line-height: 1.3;
+        }
+
+        p {
+            font-size: 1.063rem;
+            line-height: 1.75;
+        }
+
+        .arabic-text {
+            font-family: var(--font-arabic);
+            direction: rtl;
+        }
+
+        /* ========== UTILITY ========== */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-divider {
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--gold-metal);
+            margin: 0 auto 2rem;
+            border: none;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.875rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--deep-forest);
+            background: var(--gold-metal);
+            padding: 0.9rem 2.4rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #d9a23a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(200, 146, 42, 0.35);
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--deep-forest);
+            padding: 0 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            color: var(--parchment-ivory);
+        }
+
+        .nav-brand-en {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-brand-ar {
+            font-family: var(--font-arabic);
+            font-size: 1.3rem;
+            color: var(--saffron-gold);
+            background: var(--gold-metal);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--parchment-ivory);
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            padding: 0.3rem 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--saffron-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--saffron-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--parchment-ivory);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--deep-forest);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1.2rem;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--deep-forest);
+            overflow: hidden;
+            padding: 6rem 1.5rem 4rem;
+            text-align: center;
+        }
+
+        /* Zellige lantern lattice — generated from the sampled palette, not traced
+           from any stock image. Tiles seamlessly at 272x258 (4 cols x 3 rows; an
+           even column count is required because alternate columns drop by half a
+           tile). 26% is the strength where it reads as a tile wall while the
+           calligraphy stays crisp; 45% starts cutting through the letters. */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.26;
+            background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22272%22%20height%3D%22258%22%20viewBox%3D%220%200%20272%20258%22%3E%3Crect%20width%3D%22272%22%20height%3D%22258%22%20fill%3D%22%2314282D%22%2F%3E%3Cpath%20d%3D%22M-34.0%20-45.6C-22.4%20-32.8%207.5%20-20.1%207.5%200.0C7.5%2020.1%20-22.4%2032.8%20-34.0%2045.6C-45.6%2032.8%20-75.5%2020.1%20-75.5%200.0C-75.5%20-20.1%20-45.6%20-32.8%20-34.0%20-45.6Z%22%20fill%3D%22%2322BDD1%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M-34.0%2040.4C-22.4%2053.2%207.5%2065.9%207.5%2086.0C7.5%20106.1%20-22.4%20118.8%20-34.0%20131.6C-45.6%20118.8%20-75.5%20106.1%20-75.5%2086.0C-75.5%2065.9%20-45.6%2053.2%20-34.0%2040.4Z%22%20fill%3D%22%2352738D%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M-34.0%20126.4C-22.4%20139.2%207.5%20151.9%207.5%20172.0C7.5%20192.1%20-22.4%20204.8%20-34.0%20217.6C-45.6%20204.8%20-75.5%20192.1%20-75.5%20172.0C-75.5%20151.9%20-45.6%20139.2%20-34.0%20126.4Z%22%20fill%3D%22%234295BD%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M-34.0%20212.4C-22.4%20225.2%207.5%20237.9%207.5%20258.0C7.5%20278.1%20-22.4%20290.8%20-34.0%20303.6C-45.6%20290.8%20-75.5%20278.1%20-75.5%20258.0C-75.5%20237.9%20-45.6%20225.2%20-34.0%20212.4Z%22%20fill%3D%22%233E5F66%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M-34.0%20298.4C-22.4%20311.2%207.5%20323.9%207.5%20344.0C7.5%20364.1%20-22.4%20376.8%20-34.0%20389.6C-45.6%20376.8%20-75.5%20364.1%20-75.5%20344.0C-75.5%20323.9%20-45.6%20311.2%20-34.0%20298.4Z%22%20fill%3D%22%2322BDD1%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M34.0%20-88.6C45.6%20-75.8%2075.5%20-63.1%2075.5%20-43.0C75.5%20-22.9%2045.6%20-10.2%2034.0%202.6C22.4%20-10.2%20-7.5%20-22.9%20-7.5%20-43.0C-7.5%20-63.1%2022.4%20-75.8%2034.0%20-88.6Z%22%20fill%3D%22%2329518F%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M34.0%20-2.6C45.6%2010.2%2075.5%2022.9%2075.5%2043.0C75.5%2063.1%2045.6%2075.8%2034.0%2088.6C22.4%2075.8%20-7.5%2063.1%20-7.5%2043.0C-7.5%2022.9%2022.4%2010.2%2034.0%20-2.6Z%22%20fill%3D%22%232271C0%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M34.0%2083.4C45.6%2096.2%2075.5%20108.9%2075.5%20129.0C75.5%20149.1%2045.6%20161.8%2034.0%20174.6C22.4%20161.8%20-7.5%20149.1%20-7.5%20129.0C-7.5%20108.9%2022.4%2096.2%2034.0%2083.4Z%22%20fill%3D%22%2352738D%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M34.0%20169.4C45.6%20182.2%2075.5%20194.9%2075.5%20215.0C75.5%20235.1%2045.6%20247.8%2034.0%20260.6C22.4%20247.8%20-7.5%20235.1%20-7.5%20215.0C-7.5%20194.9%2022.4%20182.2%2034.0%20169.4Z%22%20fill%3D%22%236EBACF%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M34.0%20255.4C45.6%20268.2%2075.5%20280.9%2075.5%20301.0C75.5%20321.1%2045.6%20333.8%2034.0%20346.6C22.4%20333.8%20-7.5%20321.1%20-7.5%20301.0C-7.5%20280.9%2022.4%20268.2%2034.0%20255.4Z%22%20fill%3D%22%2352738D%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M102.0%20-45.6C113.6%20-32.8%20143.5%20-20.1%20143.5%200.0C143.5%2020.1%20113.6%2032.8%20102.0%2045.6C90.4%2032.8%2060.5%2020.1%2060.5%200.0C60.5%20-20.1%2090.4%20-32.8%20102.0%20-45.6Z%22%20fill%3D%22%234295BD%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M102.0%2040.4C113.6%2053.2%20143.5%2065.9%20143.5%2086.0C143.5%20106.1%20113.6%20118.8%20102.0%20131.6C90.4%20118.8%2060.5%20106.1%2060.5%2086.0C60.5%2065.9%2090.4%2053.2%20102.0%2040.4Z%22%20fill%3D%22%2352738D%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M102.0%20126.4C113.6%20139.2%20143.5%20151.9%20143.5%20172.0C143.5%20192.1%20113.6%20204.8%20102.0%20217.6C90.4%20204.8%2060.5%20192.1%2060.5%20172.0C60.5%20151.9%2090.4%20139.2%20102.0%20126.4Z%22%20fill%3D%22%234295BD%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M102.0%20212.4C113.6%20225.2%20143.5%20237.9%20143.5%20258.0C143.5%20278.1%20113.6%20290.8%20102.0%20303.6C90.4%20290.8%2060.5%20278.1%2060.5%20258.0C60.5%20237.9%2090.4%20225.2%20102.0%20212.4Z%22%20fill%3D%22%239ADDE0%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M102.0%20298.4C113.6%20311.2%20143.5%20323.9%20143.5%20344.0C143.5%20364.1%20113.6%20376.8%20102.0%20389.6C90.4%20376.8%2060.5%20364.1%2060.5%20344.0C60.5%20323.9%2090.4%20311.2%20102.0%20298.4Z%22%20fill%3D%22%236EBACF%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M170.0%20-88.6C181.6%20-75.8%20211.5%20-63.1%20211.5%20-43.0C211.5%20-22.9%20181.6%20-10.2%20170.0%202.6C158.4%20-10.2%20128.5%20-22.9%20128.5%20-43.0C128.5%20-63.1%20158.4%20-75.8%20170.0%20-88.6Z%22%20fill%3D%22%2329518F%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M170.0%20-2.6C181.6%2010.2%20211.5%2022.9%20211.5%2043.0C211.5%2063.1%20181.6%2075.8%20170.0%2088.6C158.4%2075.8%20128.5%2063.1%20128.5%2043.0C128.5%2022.9%20158.4%2010.2%20170.0%20-2.6Z%22%20fill%3D%22%231F4349%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M170.0%2083.4C181.6%2096.2%20211.5%20108.9%20211.5%20129.0C211.5%20149.1%20181.6%20161.8%20170.0%20174.6C158.4%20161.8%20128.5%20149.1%20128.5%20129.0C128.5%20108.9%20158.4%2096.2%20170.0%2083.4Z%22%20fill%3D%22%239ADDE0%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M170.0%20169.4C181.6%20182.2%20211.5%20194.9%20211.5%20215.0C211.5%20235.1%20181.6%20247.8%20170.0%20260.6C158.4%20247.8%20128.5%20235.1%20128.5%20215.0C128.5%20194.9%20158.4%20182.2%20170.0%20169.4Z%22%20fill%3D%22%236EBACF%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M170.0%20255.4C181.6%20268.2%20211.5%20280.9%20211.5%20301.0C211.5%20321.1%20181.6%20333.8%20170.0%20346.6C158.4%20333.8%20128.5%20321.1%20128.5%20301.0C128.5%20280.9%20158.4%20268.2%20170.0%20255.4Z%22%20fill%3D%22%233E5F66%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M238.0%20-45.6C249.6%20-32.8%20279.5%20-20.1%20279.5%200.0C279.5%2020.1%20249.6%2032.8%20238.0%2045.6C226.4%2032.8%20196.5%2020.1%20196.5%200.0C196.5%20-20.1%20226.4%20-32.8%20238.0%20-45.6Z%22%20fill%3D%22%231F4349%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M238.0%2040.4C249.6%2053.2%20279.5%2065.9%20279.5%2086.0C279.5%20106.1%20249.6%20118.8%20238.0%20131.6C226.4%20118.8%20196.5%20106.1%20196.5%2086.0C196.5%2065.9%20226.4%2053.2%20238.0%2040.4Z%22%20fill%3D%22%239ADDE0%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M238.0%20126.4C249.6%20139.2%20279.5%20151.9%20279.5%20172.0C279.5%20192.1%20249.6%20204.8%20238.0%20217.6C226.4%20204.8%20196.5%20192.1%20196.5%20172.0C196.5%20151.9%20226.4%20139.2%20238.0%20126.4Z%22%20fill%3D%22%236EBACF%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M238.0%20212.4C249.6%20225.2%20279.5%20237.9%20279.5%20258.0C279.5%20278.1%20249.6%20290.8%20238.0%20303.6C226.4%20290.8%20196.5%20278.1%20196.5%20258.0C196.5%20237.9%20226.4%20225.2%20238.0%20212.4Z%22%20fill%3D%22%233E5F66%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M238.0%20298.4C249.6%20311.2%20279.5%20323.9%20279.5%20344.0C279.5%20364.1%20249.6%20376.8%20238.0%20389.6C226.4%20376.8%20196.5%20364.1%20196.5%20344.0C196.5%20323.9%20226.4%20311.2%20238.0%20298.4Z%22%20fill%3D%22%231F4349%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M306.0%20-88.6C317.6%20-75.8%20347.5%20-63.1%20347.5%20-43.0C347.5%20-22.9%20317.6%20-10.2%20306.0%202.6C294.4%20-10.2%20264.5%20-22.9%20264.5%20-43.0C264.5%20-63.1%20294.4%20-75.8%20306.0%20-88.6Z%22%20fill%3D%22%236FDAD9%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M306.0%20-2.6C317.6%2010.2%20347.5%2022.9%20347.5%2043.0C347.5%2063.1%20317.6%2075.8%20306.0%2088.6C294.4%2075.8%20264.5%2063.1%20264.5%2043.0C264.5%2022.9%20294.4%2010.2%20306.0%20-2.6Z%22%20fill%3D%22%232271C0%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M306.0%2083.4C317.6%2096.2%20347.5%20108.9%20347.5%20129.0C347.5%20149.1%20317.6%20161.8%20306.0%20174.6C294.4%20161.8%20264.5%20149.1%20264.5%20129.0C264.5%20108.9%20294.4%2096.2%20306.0%2083.4Z%22%20fill%3D%22%239ADDE0%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M306.0%20169.4C317.6%20182.2%20347.5%20194.9%20347.5%20215.0C347.5%20235.1%20317.6%20247.8%20306.0%20260.6C294.4%20247.8%20264.5%20235.1%20264.5%20215.0C264.5%20194.9%20294.4%20182.2%20306.0%20169.4Z%22%20fill%3D%22%236EBACF%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M306.0%20255.4C317.6%20268.2%20347.5%20280.9%20347.5%20301.0C347.5%20321.1%20317.6%20333.8%20306.0%20346.6C294.4%20333.8%20264.5%20321.1%20264.5%20301.0C264.5%20280.9%20294.4%20268.2%20306.0%20255.4Z%22%20fill%3D%22%2352738D%22%20stroke%3D%22%23C8922A%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E");
+            background-size: 272px 258px;
+            background-repeat: repeat;
+            pointer-events: none;
+        }
+
+        /* Scrim: pattern stays full strength at the edges, eases off behind the
+           words so the gold gradient keeps its contrast. */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 68% 52% at 50% 46%,
+                        rgba(31,67,73,0.92) 0%, rgba(31,67,73,0.55) 55%, rgba(31,67,73,0) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            z-index: 2;
+            max-width: 760px;
+        }
+
+        .hero-calligraphy {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-arabic);
+            font-size: clamp(5rem, 14vw, 10rem);
+            color: var(--saffron-gold);
+            background: var(--gold-metal);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.08;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -55%);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1;
+            line-height: 1;
+        }
+
+        .hero h1 {
+            font-family: var(--font-calligraphy);
+            font-weight: 700;
+            font-size: clamp(3.6rem, 8.5vw, 6.6rem);
+            line-height: 1.05;
+            letter-spacing: 0.01em;
+            color: var(--saffron-gold);
+            background: var(--gold-metal);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            color: var(--parchment-ivory);
+            opacity: 0.85;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        /* ========== MEANING SECTION ========== */
+        .meaning {
+            background: var(--parchment-ivory);
+            padding: 5.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .meaning-arabic {
+            font-family: var(--font-arabic);
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: var(--terracotta-rose);
+            opacity: 0.65;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .meaning-text {
+            max-width: 720px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .meaning-quote {
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 2rem 2.5rem;
+            border-left: 3px solid var(--saffron-gold);
+            text-align: left;
+        }
+
+        .meaning-quote p {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--deep-forest);
+            line-height: 1.65;
+        }
+
+        /* ========== PRODUCTS ========== */
+        .products {
+            background: var(--bismillah-cream);
+            padding: 5.5rem 1.5rem;
+        }
+
+        .products h2 {
+            text-align: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+        }
+
+        .product-accent {
+            height: 5px;
+        }
+
+        .product-body {
+            padding: 2rem 1.8rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-arabic {
+            font-family: var(--font-arabic);
+            font-size: 1.2rem;
+            opacity: 0.55;
+            margin-bottom: 0.5rem;
+            direction: rtl;
+        }
+
+        .product-name {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .product-desc {
+            font-size: 0.975rem;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        /* ========== WHY IHSAN ========== */
+        .why-ihsan {
+            background: var(--deep-forest);
+            color: var(--parchment-ivory);
+            padding: 5.5rem 1.5rem;
+        }
+
+        .why-ihsan h2 {
+            text-align: center;
+            color: var(--saffron-gold);
+            background: var(--gold-metal);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.8rem;
+        }
+
+        .why-ihsan .section-divider {
+            margin-bottom: 3rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .value-ornament {
+            display: inline-block;
+            width: 36px;
+            height: 2px;
+            background: var(--saffron-gold);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .value-ornament::before,
+        .value-ornament::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            width: 8px;
+            height: 8px;
+            border: 1.5px solid var(--saffron-gold);
+            border-radius: 50%;
+        }
+
+        .value-ornament::before {
+            left: -12px;
+        }
+
+        .value-ornament::after {
+            right: -12px;
+        }
+
+        .value-card h3 {
+            color: var(--saffron-gold);
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            color: var(--parchment-ivory);
+        }
+
+        /* ========== AL-INSĀN AL-KĀMIL ========== */
+        .al-insan {
+            background: var(--parchment-ivory);
+            padding: 5.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .al-insan::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 500px;
+            height: 500px;
+            transform: translate(-50%, -50%);
+            opacity: 0.03;
+            border: 2px solid var(--saffron-gold);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .al-insan::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 350px;
+            height: 350px;
+            transform: translate(-50%, -50%) rotate(45deg);
+            opacity: 0.03;
+            border: 2px solid var(--terracotta-rose);
+            pointer-events: none;
+        }
+
+        .al-insan .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .al-insan h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .al-insan-arabic {
+            font-family: var(--font-arabic);
+            font-size: clamp(2.8rem, 7vw, 4.5rem);
+            color: var(--terracotta-rose);
+            opacity: 0.6;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .al-insan-subtitle {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--cedar-warm);
+            max-width: 640px;
+            margin: 0 auto 3rem;
+            line-height: 1.65;
+        }
+
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+        }
+
+        .dimension-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            text-align: left;
+            position: relative;
+            border-top: 3px solid var(--saffron-gold);
+        }
+
+        .dimension-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--deep-forest);
+        }
+
+        .dimension-card .dimension-arabic-label {
+            font-family: var(--font-arabic);
+            font-size: 0.95rem;
+            color: var(--terracotta-rose);
+            opacity: 0.7;
+            display: block;
+            margin-bottom: 0.6rem;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .dimension-card p {
+            font-size: 0.975rem;
+            line-height: 1.75;
+            color: var(--cedar-warm);
+        }
+
+        .al-insan-connection {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem 2.5rem;
+            border-left: 3px solid var(--terracotta-rose);
+            text-align: left;
+        }
+
+        .al-insan-connection p {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--deep-forest);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .dimensions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .al-insan-connection {
+                padding: 1.5rem 1.5rem;
+            }
+        }
+
+        /* ========== THREE STAGES ========== */
+        .stages {
+            background: var(--deep-forest);
+            color: var(--parchment-ivory);
+            padding: 5.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .stages h2 {
+            color: var(--saffron-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stages-intro {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--parchment-ivory);
+            opacity: 0.85;
+            max-width: 660px;
+            margin: 0 auto 3rem;
+            line-height: 1.65;
+        }
+
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+        }
+
+        .stage-card {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            text-align: left;
+            position: relative;
+            border-bottom: 3px solid var(--saffron-gold);
+        }
+
+        .stage-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--saffron-gold);
+            opacity: 0.2;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            line-height: 1;
+        }
+
+        .stage-arabic-label {
+            font-family: var(--font-arabic);
+            font-size: 1.4rem;
+            color: var(--saffron-gold);
+            opacity: 0.8;
+            display: block;
+            margin-bottom: 0.5rem;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .stage-card h3 {
+            color: var(--saffron-gold);
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .stage-card p {
+            font-size: 0.975rem;
+            line-height: 1.75;
+            color: var(--parchment-ivory);
+            opacity: 0.85;
+        }
+
+        .stages-source {
+            font-size: 0.85rem;
+            opacity: 0.5;
+            margin-top: 1rem;
+        }
+
+        .stages-source a {
+            color: var(--saffron-gold);
+            opacity: 0.7;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .stages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========== OUR STORY ========== */
+        .story {
+            background: var(--parchment-ivory);
+            padding: 5.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .story h2 {
+            margin-bottom: 0.8rem;
+        }
+
+        .story-body {
+            max-width: 720px;
+            margin: 2.5rem auto 0;
+        }
+
+        .story-text {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--cedar-warm);
+            text-align: left;
+        }
+
+        .story-attribution {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--deep-forest);
+            margin-top: 1.8rem;
+            text-align: right;
+        }
+
+        /* Geometric motif below story */
+        .story-motif {
+            margin: 3rem auto 0;
+            width: 120px;
+            height: 120px;
+            position: relative;
+            opacity: 0.12;
+        }
+
+        .story-motif::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--saffron-gold);
+            transform: rotate(45deg);
+        }
+
+        .story-motif::after {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 2px solid var(--terracotta-rose);
+            border-radius: 50%;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact {
+            background: var(--bismillah-cream);
+            padding: 5.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .contact h2 {
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-follow {
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 2rem auto 1.5rem;
+            opacity: 0.8;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-link-item {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--deep-forest);
+            transition: color 0.3s ease;
+        }
+
+        .contact-link-item:hover {
+            color: var(--saffron-gold);
+        }
+
+        .contact-closing {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--deep-forest);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== PILLARS OF IHSAN ========== */
+        .pillars {
+            background: var(--bismillah-cream);
+            padding: 5.5rem 1.5rem;
+            text-align: center;
+        }
+        .pillars h2 { text-align: center; margin-bottom: 0.5rem; }
+        .pillars-intro {
+            font-family: var(--font-display); font-style: italic;
+            font-size: 1.1rem; color: var(--cedar-warm);
+            max-width: 660px; margin: 0 auto 3rem; line-height: 1.65;
+        }
+        .pillars-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem; max-width: 1000px; margin: 0 auto;
+        }
+        .pillar-card {
+            background: #fff; border-radius: 8px; padding: 2.2rem 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05); text-align: left;
+            border-left: 3px solid var(--saffron-gold);
+        }
+        .pillar-card h3 {
+            font-family: var(--font-display); font-size: 1.2rem; font-weight: 600;
+            color: var(--deep-forest); margin-bottom: 0.7rem;
+        }
+        .pillar-card p { font-size: 0.975rem; line-height: 1.75; color: var(--cedar-warm); }
+
+        /* ========== BLOG ========== */
+        .blog { background: var(--parchment-ivory); padding: 5.5rem 1.5rem; }
+        .blog h2 { text-align: center; margin-bottom: 0.8rem; }
+        .blog-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem; margin-top: 2.5rem;
+        }
+        .blog-card {
+            background: #fff; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+        .blog-card-accent { height: 4px; }
+        .blog-card-body { padding: 1.8rem; }
+        .blog-card-tag {
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--saffron-gold); margin-bottom: 0.6rem;
+        }
+        .blog-card-body h3 {
+            font-family: var(--font-display); font-size: 1.2rem; font-weight: 600;
+            color: var(--deep-forest); margin-bottom: 0.6rem; line-height: 1.3;
+        }
+        .blog-card-body p { font-size: 0.92rem; color: var(--cedar-warm); line-height: 1.7; }
+        .blog-coming { font-style: italic; opacity: 0.6; margin-top: 0.8rem; font-size: 0.85rem; }
+
+        /* ========== PODCAST ========== */
+        .podcast { background: var(--deep-forest); color: var(--parchment-ivory); padding: 5.5rem 1.5rem; text-align: center; }
+        .podcast h2 { color: var(--saffron-gold); margin-bottom: 0.5rem; }
+        .podcast-desc {
+            font-family: var(--font-display); font-style: italic; font-size: 1.15rem;
+            max-width: 620px; margin: 0 auto 2rem; line-height: 1.7; opacity: 0.85;
+        }
+        .podcast-coming {
+            display: inline-block; font-size: 0.8rem; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase; color: var(--saffron-gold);
+            border: 1.5px solid rgba(200, 146, 42, 0.4); padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+        }
+
+        /* ========== SOCIAL LINKS TABLE ========== */
+        .social-table { padding: 4rem 1.5rem; background: var(--bismillah-cream); text-align: center; }
+        .social-table h3 {
+            font-family: var(--font-display); font-size: 1.4rem; font-weight: 600;
+            color: var(--deep-forest); margin-bottom: 2rem;
+        }
+        .social-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;
+            max-width: 800px; margin: 0 auto;
+        }
+        .social-item {
+            background: #fff; border-radius: 8px; padding: 1rem 1.8rem;
+            min-width: 160px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s;
+        }
+        .social-item:hover { transform: translateY(-2px); }
+        .social-item-name {
+            font-weight: 700; font-size: 0.9rem; color: var(--deep-forest); margin-bottom: 0.2rem;
+        }
+        .social-item-handle {
+            font-size: 0.82rem; color: var(--saffron-gold); font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .pillars-grid { grid-template-columns: 1fr; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .social-grid { flex-direction: column; align-items: center; }
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--deep-forest);
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-brand-en {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--parchment-ivory);
+        }
+
+        .footer-brand-ar {
+            font-family: var(--font-arabic);
+            font-size: 1.2rem;
+            color: var(--saffron-gold);
+        }
+
+        .footer-tagline {
+            font-family: var(--font-calligraphy);
+            font-weight: 700;
+            font-style: normal;
+            font-size: 1.7rem;
+            color: var(--parchment-ivory);
+            opacity: 0.7;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-tagline-2 {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--parchment-ivory);
+            opacity: 0.5;
+            margin-bottom: 1.8rem;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: var(--parchment-ivory);
+            opacity: 0.45;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 90vh;
+                padding-top: 5rem;
+            }
+
+            .hero-calligraphy {
+                font-size: 6rem;
+            }
+
+            .meaning-quote {
+                padding: 1.5rem 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-calligraphy {
+                font-size: 4.5rem;
+            }
+
+            .meaning-arabic {
+                font-size: 2.5rem;
+            }
+
+            .story-motif {
+                width: 80px;
+                height: 80px;
+            }
+
+            .story-motif::after {
+                inset: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">
+                <span class="nav-brand-en">Essence of Ihsan</span>
+                <span class="nav-brand-ar arabic-text">&nbsp;&#1573;&#1581;&#1587;&#1575;&#1606;</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#pillars">Ihsan</a></li>
+                <li><a href="#al-insan">Al-Insān</a></li>
+                <li><a href="#stages">The Path</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#podcast">Podcast</a></li>
+                <li><a href="#products">Elixirs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+        <div class="hero-calligraphy arabic-text">&#1573;&#1581;&#1587;&#1575;&#1606;</div>
+        <div class="hero-content">
+            <h1>Spiritual Excellence.<br>Beautiful Living.</h1>
+            <p class="hero-tagline">Exploring the highest level of faith &mdash; worshipping Allah as if you see Him. A journey into prophetic wisdom, Islamic spirituality, and the path toward Al-Ins&#257;n al-K&#257;mil.</p>
+            <a href="#pillars" class="btn-primary">Begin the Journey</a>
+        </div>
+    </section>
+
+    <!-- ==================== THE MEANING OF IHSAN ==================== -->
+    <section class="meaning" id="meaning">
+        <div class="container">
+            <div class="meaning-arabic arabic-text">&#1573;&#1581;&#1587;&#1575;&#1606;</div>
+            <hr class="section-divider">
+            <p class="meaning-text">
+                Ihsan (&#1573;&#1581;&#1587;&#1575;&#1606;) means to do everything with excellence and beauty &mdash; as if God is watching.
+                This is not just our name. It is our standard for every ingredient we source, every product
+                we prepare, every customer we serve.
+            </p>
+            <blockquote class="meaning-quote">
+                <p>
+                    &ldquo;The Prophet &#65018; was asked: What is Ihsan? He answered: That you worship Allah as if
+                    you see Him; for though you do not see Him, He sees you.&rdquo;
+                </p>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- ==================== PILLARS OF IHSAN ==================== -->
+    <section class="pillars" id="pillars">
+        <div class="container">
+            <h2>The Essence of Ihsan</h2>
+            <hr class="section-divider">
+            <p class="pillars-intro">
+                Ihsan is the highest level of faith in Islam &mdash; defined by the Prophet Muhammad &#65018;
+                as worshipping Allah as if you see Him, and if you cannot achieve that, knowing that
+                He constantly sees you. Ihsan transforms faith from a list of obligations into a deep,
+                loving devotion.
+            </p>
+
+            <div class="pillars-grid">
+                <article class="pillar-card">
+                    <h3>Continuous Awareness</h3>
+                    <p>Cultivating a constant, inner mindfulness of the Divine in all thoughts, actions, and interactions. Not just in prayer &mdash; but in how you source an ingredient, prepare a remedy, speak to a stranger.</p>
+                </article>
+                <article class="pillar-card">
+                    <h3>Perfection in Action</h3>
+                    <p>Striving for beauty and perfection in everything you do &mdash; whether in prayer, daily work, or how you treat others. This is why every product we create is made with the standard of Ihsan.</p>
+                </article>
+                <article class="pillar-card">
+                    <h3>Universal Compassion</h3>
+                    <p>Extending kindness and goodness to all creations of God, ensuring your presence brings benefit and prevents harm. Ihsan is not private devotion &mdash; it radiates outward.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SHOP ELIXIRS BANNER ==================== -->
+    <section class="products" id="products" style="padding: 4rem 1.5rem; text-align: center;">
+        <div class="container">
+            <h2>Ihsan Elixirs</h2>
+            <hr class="section-divider">
+            <p style="font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--cedar-warm); max-width: 600px; margin: 0 auto 2rem; line-height: 1.7;">
+                Nourish your body as you nourish your soul. Authentic Moroccan herbals and
+                prophetic medicines &mdash; sourced directly from artisans with the standard of Ihsan.
+            </p>
+            <a href="/elixirs/" class="btn-primary" style="display: inline-block; font-family: var(--font-body); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-forest); background: var(--saffron-gold); padding: 0.9rem 2.4rem; border-radius: 4px;">Shop Ihsan Elixirs &rarr;</a>
+        </div>
+    </section>
+
+    <!-- ==================== WHY IHSAN ==================== -->
+    <section class="why-ihsan" id="why-ihsan">
+        <div class="container">
+            <h2>The Ihsan Standard</h2>
+            <hr class="section-divider">
+
+            <div class="values-grid">
+
+                <div class="value-card">
+                    <div class="value-ornament"></div>
+                    <h3>Direct Morocco Sourcing</h3>
+                    <p>Direct from Moroccan artisans. No middlemen. No factories.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-ornament"></div>
+                    <h3>Prophetic Heritage</h3>
+                    <p>Each ingredient has a 1,400-year story. We know all of them.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-ornament"></div>
+                    <h3>Science + Tradition</h3>
+                    <p>Modern science now confirms what was known 1,400 years ago.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-ornament"></div>
+                    <h3>Transparent Integrity</h3>
+                    <p>Ask us exactly where anything came from. We&rsquo;ll tell you.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-ornament"></div>
+                    <h3>Halal &amp; Sharia-Aligned</h3>
+                    <p>Formulated within Islamic law. No alcohol, no pork derivatives. Honest weight, honest price, no riba.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-ornament"></div>
+                    <h3>Ethical &amp; Sustainable</h3>
+                    <p>Growers paid fairly, directly, at origin. Packaging made to return to the earth, not outlast it.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AL-INSĀN AL-KĀMIL ==================== -->
+    <section class="al-insan" id="al-insan">
+        <div class="container">
+            <div class="al-insan-arabic arabic-text">&#1575;&#1604;&#1573;&#1606;&#1587;&#1575;&#1606; &#1575;&#1604;&#1603;&#1575;&#1605;&#1604;</div>
+            <h2>Al-Ins&#257;n al-K&#257;mil</h2>
+            <hr class="section-divider">
+            <p class="al-insan-subtitle">
+                The &ldquo;Perfect Human&rdquo; &mdash; a foundational Sufi concept describing a spiritually
+                awakened being who perfectly mirrors the Divine attributes. This is the aspiration
+                behind every product we create.
+            </p>
+
+            <div class="dimensions-grid">
+
+                <article class="dimension-card">
+                    <span class="dimension-arabic-label">&#1575;&#1604;&#1584;&#1585;&#1608;&#1577; &#1575;&#1604;&#1585;&#1608;&#1581;&#1575;&#1606;&#1610;&#1577;</span>
+                    <h3>The Spiritual Pinnacle</h3>
+                    <p>
+                        Al-Ins&#257;n al-K&#257;mil represents the endpoint of human potential &mdash; where one
+                        realizes and actualizes their true divine nature. Ihsan Herbals exists to nourish
+                        every dimension of that journey: body, mind, and spirit.
+                    </p>
+                </article>
+
+                <article class="dimension-card">
+                    <span class="dimension-arabic-label">&#1575;&#1604;&#1593;&#1575;&#1604;&#1605; &#1575;&#1604;&#1589;&#1594;&#1610;&#1585;</span>
+                    <h3>The Microcosm</h3>
+                    <p>
+                        The perfect human is a reflection of the entire universe &mdash; the macrocosm
+                        within the microcosm. Every herb, every ingredient we source carries the
+                        intelligence of creation itself. When we care for the body with what the earth
+                        provides, we honor the universe within us.
+                    </p>
+                </article>
+
+                <article class="dimension-card">
+                    <span class="dimension-arabic-label">&#1582;&#1604;&#1610;&#1601;&#1577; &#1575;&#1604;&#1604;&#1607;</span>
+                    <h3>The Divine Vicegerent</h3>
+                    <p>
+                        The awakened human acts as the locus through which God&rsquo;s beauty and
+                        mercy are manifested in the world. To practice Ihsan in everything &mdash;
+                        excellence as if the Divine is watching &mdash; is to walk this path.
+                        Our products are made with that consciousness.
+                    </p>
+                </article>
+
+            </div>
+
+            <blockquote class="al-insan-connection">
+                <p>
+                    The name &ldquo;Ihsan&rdquo; is not accidental. Ihsan &mdash; excellence, beauty, perfection
+                    of worship &mdash; is the very practice through which one walks toward becoming
+                    Al-Ins&#257;n al-K&#257;mil. Every product we create, every ingredient we source, every
+                    intention we set is an act of Ihsan: doing beautiful work as though the Divine
+                    is present. Because He is.
+                </p>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- ==================== THREE STAGES OF SPIRITUAL ASCENT ==================== -->
+    <section class="stages" id="stages">
+        <div class="container">
+            <h2>The Three Stages of Spiritual Ascent</h2>
+            <hr class="section-divider">
+            <p class="stages-intro">
+                Cultivating Ihsan is studied through Tasawwuf (Islamic spirituality)
+                and requires active purification of the heart &mdash; a journey inward
+                before the light can shine outward.
+            </p>
+
+            <div class="stages-grid">
+
+                <article class="stage-card">
+                    <span class="stage-number">I</span>
+                    <span class="stage-arabic-label">&#1578;&#1586;&#1603;&#1610;&#1577;</span>
+                    <h3>Tazkiyah &mdash; Purification</h3>
+                    <p>
+                        Identifying and clearing out the blameworthy traits of the ego &mdash;
+                        arrogance, greed, envy, and heedlessness. Just as we source only pure,
+                        unadulterated ingredients, the spiritual path begins with removing
+                        what doesn&rsquo;t belong.
+                    </p>
+                </article>
+
+                <article class="stage-card">
+                    <span class="stage-number">II</span>
+                    <span class="stage-arabic-label">&#1578;&#1581;&#1604;&#1610;</span>
+                    <h3>Tahalli &mdash; Adorning</h3>
+                    <p>
+                        Actively cultivating praiseworthy virtues: patience, gratitude,
+                        reliance on God (tawakkul), and compassion. This is the stage of
+                        becoming &mdash; adorning the heart with what is beautiful, the way we
+                        adorn each product with intention and care.
+                    </p>
+                </article>
+
+                <article class="stage-card">
+                    <span class="stage-number">III</span>
+                    <span class="stage-arabic-label">&#1578;&#1580;&#1604;&#1610;</span>
+                    <h3>Tajalli &mdash; Illumination</h3>
+                    <p>
+                        The purified heart becomes receptive to divine awareness, inner peace,
+                        and proximity to God. This is the destination &mdash; where Ihsan is no
+                        longer practiced but lived. Where excellence becomes effortless because
+                        the Divine is present in everything.
+                    </p>
+                </article>
+
+            </div>
+
+            <p class="stages-source">
+                Rooted in the tradition of Tasawwuf &mdash;
+                <a href="https://simplyislam.sg/ihsan-the-third-dimension-of-islam/" target="_blank" rel="noopener noreferrer">learn more</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== OUR STORY ==================== -->
+    <section class="story" id="story">
+        <div class="container">
+            <h2>Why We Exist</h2>
+            <hr class="section-divider">
+
+            <div class="story-body">
+                <p class="story-text">
+                    I didn&rsquo;t start Ihsan Herbals to build a brand. I started it because I discovered
+                    that the prophetic medicines and Moroccan beauty traditions that had been trusted for
+                    1,400 years were being sold as watered-down imitations. I have a direct connection to
+                    the artisans and herbalists in Morocco who still make these products the traditional
+                    way. I wanted to bring that authenticity to my community &mdash; not the factory version.
+                    The real thing. With the care, the intention, and the standard of Ihsan.
+                </p>
+                <p class="story-attribution">&mdash; Tatiana, Founder</p>
+            </div>
+
+            <div class="story-motif" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- ==================== BLOG ==================== -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <h2>From the Journal</h2>
+            <hr class="section-divider">
+
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-card-accent" style="background: var(--saffron-gold);"></div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-tag">Prophetic Medicine</div>
+                        <h3>Black Seed: The Cure for Everything Except Death</h3>
+                        <p>What the Prophet &#65018; taught about Nigella sativa &mdash; and what modern science has confirmed about its 100+ bioactive compounds.</p>
+                        <p class="blog-coming">Coming soon</p>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-card-accent" style="background: var(--terracotta-rose);"></div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-tag">Tasawwuf</div>
+                        <h3>Tazkiyah: Why Purification Comes Before Everything</h3>
+                        <p>The first stage of spiritual ascent &mdash; and why the Sufi masters insisted you cannot adorn what hasn&rsquo;t been cleansed.</p>
+                        <p class="blog-coming">Coming soon</p>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-card-accent" style="background: var(--deep-forest);"></div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-tag">Moroccan Traditions</div>
+                        <h3>The Women of Fez: 500 Years of Aker Fassi</h3>
+                        <p>How a simple mixture of pomegranate and clay became the beauty secret passed down through generations of Moroccan women.</p>
+                        <p class="blog-coming">Coming soon</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PODCAST ==================== -->
+    <section class="podcast" id="podcast">
+        <div class="container">
+            <h2>The Essence of Ihsan Podcast</h2>
+            <hr class="section-divider" style="background: rgba(200,146,42,0.5);">
+            <p class="podcast-desc">
+                Conversations on Islamic spirituality, prophetic wisdom, the path of Tasawwuf,
+                and living with Ihsan in the modern world. Deep explorations of Al-Ins&#257;n al-K&#257;mil,
+                the three stages of spiritual ascent, and the beauty hidden in prophetic tradition.
+            </p>
+            <span class="podcast-coming">Launching Soon</span>
+        </div>
+    </section>
+
+    <!-- ==================== SOCIAL MEDIA LINKS ==================== -->
+    <section class="social-table">
+        <h3>Follow the Journey</h3>
+        <div class="social-grid">
+            <div class="social-item">
+                <div class="social-item-name">Instagram</div>
+                <div class="social-item-handle">Coming soon</div>
+            </div>
+            <div class="social-item">
+                <div class="social-item-name">YouTube</div>
+                <div class="social-item-handle">Coming soon</div>
+            </div>
+            <div class="social-item">
+                <div class="social-item-name">TikTok</div>
+                <div class="social-item-handle">Coming soon</div>
+            </div>
+            <div class="social-item">
+                <div class="social-item-name">Podcast</div>
+                <div class="social-item-handle">Coming soon</div>
+            </div>
+            <div class="social-item">
+                <div class="social-item-name">Facebook</div>
+                <div class="social-item-handle">Coming soon</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Connect With Us</h2>
+            <hr class="section-divider">
+
+            <p class="contact-follow">
+                Follow us for sourcing stories, hadith wisdom, and Moroccan beauty traditions.
+            </p>
+
+            <div class="contact-links">
+                <a href="https://instagram.com/ihsanherbals" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+                    @ihsanherbals
+                </a>
+                <a href="mailto:hello@ihsanherbals.com" class="contact-link-item">
+                    hello@ihsanherbals.com
+                </a>
+            </div>
+
+            <p class="contact-closing">
+                &ldquo;Every order is made with Ihsan &mdash; excellence and beauty, as if God is watching.&rdquo;
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-brand">
+            <span class="footer-brand-en">Ihsan Herbals</span>
+            <span class="footer-brand-ar arabic-text">&nbsp;&#1573;&#1581;&#1587;&#1575;&#1606;</span>
+        </div>
+        <p class="footer-tagline">Spiritual Excellence. Beautiful Living.</p>
+        <p class="footer-tagline-2">Education &bull; Podcast &bull; Ihsan Elixirs</p>
+        <p class="footer-copy">&copy; 2026 Essence of Ihsan</p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* Hamburger toggle */
+        (function() {
+            var toggle = document.querySelector('.nav-toggle');
+            var links  = document.getElementById('navLinks');
+
+            if (toggle && links) {
+                toggle.addEventListener('click', function() {
+                    var isOpen = links.classList.toggle('open');
+                    toggle.classList.toggle('active');
+                    toggle.setAttribute('aria-expanded', isOpen);
+                });
+
+                /* Close menu on link click (mobile) */
+                links.querySelectorAll('a').forEach(function(a) {
+                    a.addEventListener('click', function() {
+                        links.classList.remove('open');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
